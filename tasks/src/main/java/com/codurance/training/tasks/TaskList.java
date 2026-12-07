@@ -71,11 +71,31 @@ public final class TaskList {
             case "deadline":
                 setDeadLine(commandRest[1]);
                 break;
+            case "today":
+                showToday();
+                break;
             default:
                 error(command);
                 break;
         }
     }
+    private void showToday() {
+        LocalDate today = LocalDate.now();
+        boolean found = false;
+        for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
+            for (Task task : project.getValue()) {
+                 if (!task.isDone() && task.getDeadline().isPresent() && task.getDeadline().get().equals(today)) {
+                    out.printf("    [%c] %d: %s (deadline: %s)%n", (task.isDone() ? 'x' : ' '),
+                          task.getId().getValue(), task.getDescription(), task.getDeadline().get());
+                    found = true;
+                 }
+            }
+        }
+        if (!found) {
+            out.println("No se encontraron tareas hoy.");
+        }
+    }
+
     private void setDeadline(String commandLine) {
         String[] parts = commandLine.split(" ", 2);
         if (parts.length < 2) {
