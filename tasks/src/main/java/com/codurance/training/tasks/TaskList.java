@@ -1,5 +1,7 @@
 package com.codurance.training.tasks;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -66,9 +68,46 @@ public final class TaskList {
             case "delete":
                 delete(commandRest[1]);
                 break;
+            case "deadline":
+                setDeadLine(commandRest[1]);
+                break;
             default:
                 error(command);
                 break;
+        }
+    }
+    private void setDeadline(String commandLine) {
+        String[] parts = commandLine.split(" ", 2);
+        if (parts.length < 2) {
+            out.println("Formato correcto: deadline <ID> <YYYY-MM-DD>");
+            return;
+        }
+        long id = Long.parseLong(parts[0]);
+        try {
+            LocalDate date = LocalDate.parse(parts[1]);
+            for (List<Task> projectTasks : tasks.values()) {
+                 for (Task task : projectTasks) {
+                    if (task.getId().getValue() == id) {
+                        task.setDeadline(date);
+                        return;
+                    }
+                 }
+            }
+            out.printf("Could not find a task with an ID of %d.%n", id);
+        } catch (DateTimeParseException e) {
+            out.println("Formato de fecha inválido. Usa YYYY-MM-DD (ej. 2026-12-10).");
+        }
+    }
+
+
+    private void show() {
+        for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
+            out.println(project.getKey());
+            for (Task task : project.getValue()) {
+                String deadLine = task.getDeadline().map(d -> "(deadline: " + d + ")").orElse("");
+                out.printf("    [%c] %d: %s%s%n", (task.isDone() ? 'x' : ' '), task.getId().getValue(), task.getDescription(), deadline);
+            }
+            out.println();
         }
     }
 
