@@ -101,7 +101,7 @@ public final class TaskList {
             out.println();
             return;
         }
-        projectTasks.add(new Task(nextId(), description, false));
+        projectTasks.add(new Task(new Id(nextId()), description, false));
     }
 
     private void check(String idString) {
@@ -116,9 +116,9 @@ public final class TaskList {
         int id = Integer.parseInt(idString);
         for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
             for (Task task : project.getValue()) {
-                if (task.getId() == id) {
-                    task.setDone(done);
-                    return;
+                if (task.getId().getValue() == id) {f (task.getId() == id) {
+                    task.setDone(done);   task.setDone(done);
+                    return;   return;
                 }
             }
         }
