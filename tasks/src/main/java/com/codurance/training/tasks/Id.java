@@ -3,13 +3,20 @@ package com.codurance.training.tasks;
 import java.util.Objects;
 
 public final class Id {
-    private final long value;
+    private final String value;
 
-    public Id(long value) {
+    public Id(String value) {
+        if (value == null || !value.matches("^[a-zA-Z0-9]+$")) {
+            throw new IllegalArgumentException("Id inválido: debe ser alfanumérico y sin espacios ni caracteres especiales.");
+        }
         this.value = value;
     }
 
-    public long getValue() {
+    public static Id fromLong(long value) {
+        return new Id(String.valueOf(value));
+    }
+
+    public String getValue() {
         return value;
     }
 
@@ -18,7 +25,7 @@ public final class Id {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Id id = (Id) o;
-        return value == id.value;
+        return Objects.equals(value, id.value);
     }
 
     @Override
@@ -28,6 +35,6 @@ public final class Id {
 
     @Override
     public String toString() {
-        return String.valueOf(value);
+        return value;
     }
 }

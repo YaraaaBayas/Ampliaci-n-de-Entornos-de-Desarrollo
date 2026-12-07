@@ -167,7 +167,17 @@ public final class TaskList {
             out.println();
             return;
         }
-        projectTasks.add(new Task(new Id(nextId()), description, false));
+        String[] parts = rest.split(" ", 2);
+        Id taskId;
+        String description;
+        if (parts.length == 2 && parts[0].startsWith("#")) {
+            taskId = new Id(parts[0].substring(1));
+            description = parts[1];
+        } else {
+            taskId = Id.fromLong(nextId());
+            description = rest;
+        }
+        projectTasks.add(new Task(taskId, description, false));
     }
 
     private void check(String idString) {
@@ -183,8 +193,8 @@ public final class TaskList {
         for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
             for (Task task : project.getValue()) {
                 if (task.getId().getValue() == id) {f (task.getId() == id) {
-                    task.setDone(done);   task.setDone(done);
-                    return;   return;
+                    task.setDone(done);
+                    return;
                 }
             }
         }
@@ -210,4 +220,15 @@ public final class TaskList {
     private long nextId() {
         return ++lastId;
     }
-}
+
+    private Optional<Task> findTaskById(Id id){
+         for (List<Task> projectTasks : tasks.values()) {
+             for (Task task : projectTasks) {
+                 if (task.getId().equals(id)) {
+                     return Optional.of(task);
+                 }
+             }
+         }
+         return Optional.empty();
+    }
+   }
