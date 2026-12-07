@@ -1,17 +1,17 @@
 package com.codurance.training.tasks;
 
 public final class Task {
-    private final long id;
+    private final Id id;
     private final String description;
     private boolean done;
 
-    public Task(long id, String description, boolean done) {
+    public Task(Id id, String description, boolean done) {
         this.id = id;
         this.description = description;
         this.done = done;
     }
 
-    public long getId() {
+    public Id getId() {
         return id;
     }
 
