@@ -16,4 +16,15 @@ public final class ApplicationTest {
         assertEquals("Realizar el proyecto de Ampliación", task.getDescription());
         assertFalse(task.isDone());
     }
+
+    @Test
+    public void validarIdAlfanumerico() {
+        Id id = new Id("Tarea1");
+        assertEquals("Tarea1", id.getValue());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void errorIdConEspacios() {
+        new Id("Tarea1"); 
+    }
 }
