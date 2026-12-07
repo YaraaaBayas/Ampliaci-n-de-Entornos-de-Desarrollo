@@ -63,20 +63,27 @@ public final class TaskList {
             case "help":
                 help();
                 break;
+            case "delete":
+                delete(commandRest[1]);
+                break;
             default:
                 error(command);
                 break;
         }
     }
 
-    private void show() {
-        for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
-            out.println(project.getKey());
-            for (Task task : project.getValue()) {
-                out.printf("    [%c] %d: %s%n", (task.isDone() ? 'x' : ' '), task.getId(), task.getDescription());
-            }
-            out.println();
-        }
+     private void delete(String idString) {
+         long id = Long.parseLong(idString);
+         for (List<Task> projectTasks : tasks.values()) {rivate void show() {
+             boolean removed = projectTasks.removeIf(task -> task.getId().getValue() == id);   for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
+             if (removed) {       out.println(project.getKey());
+                 out.printf("Se eliminó la tarea con ID %d deleted.%n", id);
+                 for (Task task : project.getValue()) {
+                    out.printf("    [%c] %d: %s%n", (task.isDone() ? 'x' : ' '), task.getId(), task.getDescription());
+                    return;
+                 }
+             }
+         out.printf("Could not find a task with an ID of %d.%n", id);   }
     }
 
     private void add(String commandLine) {
